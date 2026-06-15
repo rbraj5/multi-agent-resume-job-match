@@ -1,0 +1,6 @@
+Junior Machine Learning Engineer
+
+We are looking for a junior engineer with Python, SQL, pandas, scikit-learn, Git, model evaluation, feature engineering, and dashboarding experience. The candidate should communicate clearly, write maintainable code, and understand supervised learning workflows.
+
+Nice to have: Streamlit, Docker, cloud deployment, REST APIs, unit testing, and data visualization.
+

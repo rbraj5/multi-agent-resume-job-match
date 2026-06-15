@@ -1,0 +1,14 @@
+Raj Patel
+Junior Data Analyst
+
+Skills: Python, SQL, pandas, scikit-learn, Streamlit, Excel, Git, data visualization
+
+Experience:
+- Built a stroke prediction machine learning project using Python and scikit-learn.
+- Created preprocessing pipelines for missing values, encoding, and scaling.
+- Developed a Streamlit dashboard to present model predictions and feature insights.
+- Wrote SQL queries for data validation and exploratory analysis.
+
+Education:
+MSc Data Science
+
