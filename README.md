@@ -1,37 +1,50 @@
 # Multi-Agent Resume Job-Match Bot
 
-Multi-Agent Resume Job-Match Bot is a Streamlit application for comparing resume content against a target job description. The workflow breaks the review into focused analysis stages for requirement extraction, resume parsing, match scoring, and improvement recommendations.
+Multi-Agent Resume Job-Match Bot is a Streamlit application for comparing resume content against a target job description. The application uses LangGraph to orchestrate resume parsing, job requirement extraction, match scoring, and improvement guidance, with optional LangChain/OpenAI synthesis for the final report.
 
 ## Operational Context
 
-The system supports candidate screening, career-support workflows, and internal review of resume alignment against role requirements. It uses transparent Python heuristics for keyword extraction and scoring, keeping the analysis explainable and reproducible without paid external APIs.
+The system supports candidate screening, career-support workflows, and internal review of resume alignment against role requirements. Keyword extraction and scoring are deterministic so the match result remains explainable and repeatable.
 
-## Agent Workflow
+## LangGraph Workflow
 
-- **Resume Parser:** extracts skills, keywords, and supporting evidence from resume text.
-- **Job Requirement Extractor:** identifies role requirements and technical expectations from the job description.
-- **Match Scorer:** compares resume evidence against job requirements and calculates an alignment score.
-- **Improvement Coach:** produces targeted gap notes and candidate-safe rewrite suggestions.
+```text
+parse_resume -> extract_job_requirements -> score_match -> generate_resume_guidance
+```
+
+- **parse_resume:** extracts skills, keywords, and supporting evidence from resume text.
+- **extract_job_requirements:** identifies role requirements and technical expectations from the job description.
+- **score_match:** compares resume evidence against job requirements and calculates an alignment score.
+- **generate_resume_guidance:** produces deterministic or LLM-assisted feedback without inventing candidate experience.
+
+## Execution Modes
+
+- **Deterministic fallback:** runs without API keys and generates guidance from structured matching outputs.
+- **LLM-assisted synthesis:** uses `langchain-openai` when `OPENAI_API_KEY` is configured. The model receives structured analysis results, not unrestricted instructions to fabricate experience.
 
 ## Capabilities
 
 - Resume input through pasted text or `.txt` upload
 - Job description input through pasted text or `.txt` upload
+- LangGraph node execution trace in the UI
 - Skill and requirement extraction
 - Match score calculation
 - Missing-keyword identification
-- Resume bullet improvement suggestions based on detected gaps
+- Stakeholder-ready report output
 
 ## Repository Structure
 
 ```text
 multi-agent-resume-job-match/
 |-- app.py
+|-- src/
+|   |-- __init__.py
+|   |-- graph.py
+|   |-- schemas.py
+|   `-- tools.py
 |-- sample_data/
 |   |-- job_description.txt
 |   `-- resume.txt
-|-- screenshots/
-|   `-- .gitkeep
 |-- .env.example
 |-- .gitignore
 |-- LICENSE
@@ -48,14 +61,6 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-## Usage Flow
-
-1. Launch the Streamlit application.
-2. Provide resume text or load the sample resume.
-3. Provide a job description or load the sample job description.
-4. Review the extracted evidence, match score, and missing requirements.
-5. Use the suggested rewrite patterns as a review aid before final resume editing.
-
 ## Notes
 
-The current scoring is heuristic and intended for transparent first-pass review. It should be paired with human judgement for final hiring, screening, or career decisions.
+The scoring is heuristic and intended for transparent first-pass review. It should be paired with human judgement for final hiring, screening, or career decisions.
