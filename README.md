@@ -1,43 +1,45 @@
 # Multi-Agent Resume Job-Match Bot
 
-A Streamlit app that compares a resume with a job description using a small multi-agent workflow.
+Multi-Agent Resume Job-Match Bot is a Streamlit application for comparing resume content against a target job description. The workflow breaks the review into focused analysis stages for requirement extraction, resume parsing, match scoring, and improvement recommendations.
 
-Agents:
+## Operational Context
 
-- Resume Parser
-- Job Requirement Extractor
-- Match Scorer
-- Improvement Coach
+The system supports candidate screening, career-support workflows, and internal review of resume alignment against role requirements. It uses transparent Python heuristics for keyword extraction and scoring, keeping the analysis explainable and reproducible without paid external APIs.
 
-The project works in demo mode without paid APIs. It uses readable Python heuristics for keyword extraction, scoring, and feedback.
+## Agent Workflow
 
-## Features
+- **Resume Parser:** extracts skills, keywords, and supporting evidence from resume text.
+- **Job Requirement Extractor:** identifies role requirements and technical expectations from the job description.
+- **Match Scorer:** compares resume evidence against job requirements and calculates an alignment score.
+- **Improvement Coach:** produces targeted gap notes and candidate-safe rewrite suggestions.
 
-- Paste resume text or upload a `.txt` resume
-- Paste a job description
-- Extract skills and requirements
-- Calculate a match score
-- Identify missing keywords
-- Generate improved resume bullet suggestions
+## Capabilities
 
-## Project Structure
+- Resume input through pasted text or `.txt` upload
+- Job description input through pasted text or `.txt` upload
+- Skill and requirement extraction
+- Match score calculation
+- Missing-keyword identification
+- Resume bullet improvement suggestions based on detected gaps
+
+## Repository Structure
 
 ```text
 multi-agent-resume-job-match/
-├── app.py
-├── sample_data/
-│   ├── job_description.txt
-│   └── resume.txt
-├── screenshots/
-│   └── .gitkeep
-├── .env.example
-├── .gitignore
-├── LICENSE
-├── README.md
-└── requirements.txt
+|-- app.py
+|-- sample_data/
+|   |-- job_description.txt
+|   `-- resume.txt
+|-- screenshots/
+|   `-- .gitkeep
+|-- .env.example
+|-- .gitignore
+|-- LICENSE
+|-- README.md
+`-- requirements.txt
 ```
 
-## Setup
+## Local Run
 
 ```powershell
 python -m venv .venv
@@ -46,11 +48,14 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-## Usage
+## Usage Flow
 
-1. Start the app.
-2. Paste or load a resume.
-3. Paste or load a job description.
-4. Review the agent outputs.
-5. Use the suggested bullet rewrites to improve the resume.
+1. Launch the Streamlit application.
+2. Provide resume text or load the sample resume.
+3. Provide a job description or load the sample job description.
+4. Review the extracted evidence, match score, and missing requirements.
+5. Use the suggested rewrite patterns as a review aid before final resume editing.
 
+## Notes
+
+The current scoring is heuristic and intended for transparent first-pass review. It should be paired with human judgement for final hiring, screening, or career decisions.

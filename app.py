@@ -106,7 +106,7 @@ def read_upload(uploaded_file, fallback: Path) -> str:
 
 
 def main() -> None:
-    st.set_page_config(page_title="Multi-Agent Resume Job-Match Bot", page_icon="🧾", layout="wide")
+    st.set_page_config(page_title="Multi-Agent Resume Job-Match Bot", layout="wide")
     st.title("Multi-Agent Resume Job-Match Bot")
 
     left, right = st.columns(2)
