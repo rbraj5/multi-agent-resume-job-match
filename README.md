@@ -9,12 +9,15 @@ The system supports candidate screening, career-support workflows, and internal 
 ## LangGraph Workflow
 
 ```text
-parse_resume -> extract_job_requirements -> score_match -> generate_resume_guidance
+parse_resume -> extract_job_requirements -> score_match -> review_match
+review_match -> evidence_review? -> generate_resume_guidance
 ```
 
 - **parse_resume:** extracts skills, keywords, and supporting evidence from resume text.
 - **extract_job_requirements:** identifies role requirements and technical expectations from the job description.
 - **score_match:** compares resume evidence against job requirements and calculates an alignment score.
+- **review_match:** evaluates whether the score is safe to convert directly into guidance or needs evidence review.
+- **evidence_review:** routes low or moderate alignment cases through a guardrail that prevents unsupported claims.
 - **generate_resume_guidance:** produces deterministic or LLM-assisted feedback without inventing candidate experience.
 
 ## Execution Modes
@@ -28,9 +31,18 @@ parse_resume -> extract_job_requirements -> score_match -> generate_resume_guida
 - Job description input through pasted text or `.txt` upload
 - LangGraph node execution trace in the UI
 - Skill and requirement extraction
+- Synonym normalization for common terms such as `sklearn` and `scikit-learn`
 - Match score calculation
+- Conditional evidence-review routing for weak or partial matches
+- Graph trace events for auditability
 - Missing-keyword identification
 - Stakeholder-ready report output
+
+## Production Design Notes
+
+This implementation separates deterministic evidence handling from language synthesis. Scoring, gap detection, and safety routing run locally and remain repeatable. Optional LLM synthesis receives structured summaries only, so final wording can improve without changing the factual match result.
+
+In a production hiring or internal mobility workflow, the next additions would be structured resume parsing, calibrated scoring weights by role family, candidate-consent controls, audit logs, and human-review queues for borderline matches.
 
 ## Repository Structure
 

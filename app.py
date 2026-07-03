@@ -43,6 +43,11 @@ def main() -> None:
         st.json(state["job_analysis"].model_dump())
     with st.expander("Match Scorer", expanded=True):
         st.json(state["match_score"].model_dump())
+    with st.expander("Match Review", expanded=True):
+        st.json(state["match_review"].model_dump())
+    with st.expander("Graph Trace", expanded=False):
+        for event in state["trace_events"]:
+            st.write(f"**{event.node}:** {event.summary}")
     with st.expander("Improvement Coach", expanded=True):
         st.markdown(state["guidance"].report)
 
